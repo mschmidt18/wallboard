@@ -94,11 +94,16 @@ fi
 # Node.js -- use NodeSource if not already present
 if ! command -v node &> /dev/null; then
     if [ ! -f /etc/apt/sources.list.d/nodesource.list ] && [ ! -f /usr/share/keyrings/nodesource.gpg ]; then
-        curl -fsSL https://deb.nodesource.com/setup_20.x | bash - > /dev/null 2>&1
+        curl -fsSL https://deb.nodesource.com/setup_24.x | bash - > /dev/null 2>&1
     fi
     apt-get install -y -qq nodejs > /dev/null
 fi
 success "Node.js $(node --version) installed"
+
+# Build tools -- needed if native modules (better-sqlite3) have no prebuilt
+# binary for this Node version/architecture and must compile from source
+apt-get install -y -qq build-essential python3 > /dev/null
+success "Build tools installed"
 
 # Git (needed to clone repo -- skip in test mode, already available)
 if ! $TEST_MODE; then

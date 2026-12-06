@@ -70,6 +70,8 @@ check "$WALLBOARD_DATA owned by $SERVICE_USER" \
 # 4. Node.js installed with dependencies
 # -------------------------------------------------------------------------
 check "Node.js installed" command -v node
+check "Node.js is v24 or newer" bash -c '[ "$(node -p "process.versions.node.split(\".\")[0]")" -ge 24 ]'
+check "Build tools installed" command -v g++
 
 check "node_modules exists" test -d "$INSTALL_DIR/node_modules"
 
