@@ -13,11 +13,15 @@ const DEFAULT_POLL_INTERVAL = 60_000;
 const DISPLAY_OFF_POLL_INTERVAL = 60_000;
 const LOCALSTORAGE_KEY = "wallboard_display_cache";
 
+// Color emoji fonts appended to every stack so emoji in event titles etc.
+// render on Linux kiosks (Pi) as well as macOS/Windows.
+const EMOJI_FONTS = "'Noto Color Emoji', 'Apple Color Emoji', 'Segoe UI Emoji'";
+
 const FONT_FAMILY_CSS: Record<string, string> = {
-  system: "ui-sans-serif, system-ui, sans-serif",
-  serif: "ui-serif, Georgia, serif",
-  monospace: "ui-monospace, monospace",
-  rounded: "'Nunito', 'Varela Round', ui-sans-serif, sans-serif",
+  system: `ui-sans-serif, system-ui, sans-serif, ${EMOJI_FONTS}`,
+  serif: `ui-serif, Georgia, serif, ${EMOJI_FONTS}`,
+  monospace: `ui-monospace, monospace, ${EMOJI_FONTS}`,
+  rounded: `'Nunito', 'Varela Round', ui-sans-serif, sans-serif, ${EMOJI_FONTS}`,
 };
 
 const FONT_SCALE_CSS: Record<string, number> = {

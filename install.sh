@@ -87,6 +87,11 @@ if $INSTALL_DISPLAY; then
 
     apt-get install -y -qq cage curl > /dev/null
     success "Cage (Wayland kiosk compositor) installed"
+
+    # Color emoji font so calendar titles like "2️⃣" render instead of boxes
+    apt-get install -y -qq fonts-noto-color-emoji > /dev/null
+    fc-cache -f > /dev/null 2>&1 || true
+    success "Emoji font installed"
 else
     success "Skipping Chromium and cage (--test mode)"
 fi
