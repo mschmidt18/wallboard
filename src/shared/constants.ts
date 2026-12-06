@@ -14,7 +14,8 @@ export const DEFAULT_TTLS = {
   calendar: 5 * 60,
   photos: 50 * 60,
   ics_calendar: 15 * 60,
-  apple_photos: 2 * 60 * 60,
+  // iCloud signs photo URLs for only 20 minutes, so refresh well before they expire.
+  apple_photos: 15 * 60,
   school_lunch: 6 * 60 * 60,
 } as const;
 

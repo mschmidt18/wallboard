@@ -261,7 +261,7 @@ describe('collectDataSources', () => {
     expect(appleSources[0].params).toEqual({
       icloud_album_url: 'https://www.icloud.com/sharedalbum/#B0z5qAGN1JIFd3y',
     })
-    expect(appleSources[0].interval).toBe(2 * 60 * 60)
+    expect(appleSources[0].interval).toBe(15 * 60)
   })
 
   it('creates google_photos source for google photos widget', () => {
